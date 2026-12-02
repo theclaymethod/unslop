@@ -386,8 +386,14 @@ def verify_prediction_evidence(
     ):
         raise InputError("shipping behavior-source fingerprints are incomplete")
     for name, expected_hash in behavior_sources.items():
+        # SKILL.md lives in the skill directory; its fingerprint key is unchanged.
+        source_path = (
+            REPO_ROOT / "skills" / "unslop" / name
+            if name == "SKILL.md"
+            else REPO_ROOT / name
+        )
         try:
-            current_source = (REPO_ROOT / name).read_text(encoding="utf-8")
+            current_source = source_path.read_text(encoding="utf-8")
         except (OSError, UnicodeError) as exc:
             raise InputError(f"cannot verify shipping behavior source {name}: {exc}") from exc
         if expected_hash != _sha256(current_source):

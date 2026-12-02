@@ -19,7 +19,17 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+SKILL_ROOT = Path(__file__).resolve().parent.parent
+# In the source repository the skill sits in skills/unslop/ and evals/ stays at
+# the repository root. An installed copy has no evals/check.py; use its own root.
+ROOT = next(
+    (
+        candidate
+        for candidate in list(SKILL_ROOT.parents)[:2]
+        if (candidate / "evals" / "check.py").is_file()
+    ),
+    SKILL_ROOT,
+)
 WIKI_STATE_FILE = ROOT / "scripts" / ".wiki_sync_state.json"
 PIPELINE_DOC = ROOT / "references" / "pipeline.md"
 ADVERSARIAL_EVALS = ROOT / "evals" / "adversarial-evals.json"

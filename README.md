@@ -68,10 +68,15 @@ npx skills add theclaymethod/unslop --list
 
 ```bash
 git clone https://github.com/theclaymethod/unslop.git ~/dev/unslop
-ln -s ~/dev/unslop ~/.claude/skills/unslop
+ln -s ~/dev/unslop/skills/unslop ~/.claude/skills/unslop
 # Or wire it as a slash command:
-ln -s ~/dev/unslop/SKILL.md ~/.claude/commands/unslop.md
+ln -s ~/dev/unslop/skills/unslop/SKILL.md ~/.claude/commands/unslop.md
 ```
+
+The installable skill is `skills/unslop/`, so an install copies the router, references,
+presets, scripts, and two fixture sets. The eval suite, plans, and docs stay in the
+repository. The root `scripts/`, `references/`, and `presets/` entries are symlinks into
+that directory, so the commands in this README run from a clone as written.
 
 The Python scripts under `scripts/` run on their own, with no third-party dependencies, just
 Python 3.8+ and the standard library. Call them from CI, a pre-publish check, or another agent,
@@ -407,24 +412,29 @@ python3 scripts/wiki_sync.py check                                   # sync the 
 
 ```
 unslop/
-├── SKILL.md                       # Four-verb router and shared doctrine
 ├── README.md                      # This file
-├── references/
-│   ├── commands/                  # The routed flows: teach, cleanup, rewrite, mimic, contribute
-│   ├── taboo-phrases.md           # Authoritative pattern catalog (all families)
-│   ├── mimic.md                   # Teach/mimic internals: card anatomy, scoring, refine
-│   ├── harvest.md                 # Adapter internals and the contamination tripwire
-│   ├── calibrate.md               # The A/B preference game
-│   ├── core-contract.md           # Single diagnosis, rewrite, and preservation contract
-│   ├── pipeline.md                # Luna core protocol plus ancillary model-parity history
-│   ├── fact-preservation.md       # Constraint preservation rules
-│   ├── rubric.md                  # Strict scoring criteria
-│   ├── edit-library.md            # Transformation examples
-│   ├── personality-guide.md       # Adding voice without fake personality
-│   ├── maintenance.md             # Add/list/wiki-sync procedures (eval-first)
-│   └── packs/                     # Small detector rule-packs plus manifest
-├── presets/                       # crisp / warm / expert / story voice deltas
-├── scripts/                       # Scanners, voice tools, preservation, suggest, harvest
+├── skills/unslop/                 # The installable skill: all that an install copies
+│   ├── SKILL.md                   # Four-verb router and shared doctrine
+│   ├── references/
+│   │   ├── commands/              # The routed flows: teach, cleanup, rewrite, mimic, contribute
+│   │   ├── taboo-phrases.md       # Authoritative pattern catalog (all families)
+│   │   ├── mimic.md               # Teach/mimic internals: card anatomy, scoring, refine
+│   │   ├── harvest.md             # Adapter internals and the contamination tripwire
+│   │   ├── calibrate.md           # The A/B preference game
+│   │   ├── core-contract.md       # Single diagnosis, rewrite, and preservation contract
+│   │   ├── pipeline.md            # Luna core protocol plus ancillary model-parity history
+│   │   ├── fact-preservation.md   # Constraint preservation rules
+│   │   ├── rubric.md              # Strict scoring criteria
+│   │   ├── edit-library.md        # Transformation examples
+│   │   ├── personality-guide.md   # Adding voice without fake personality
+│   │   ├── maintenance.md         # Add/list/wiki-sync procedures (eval-first)
+│   │   └── packs/                 # Small detector rule-packs plus manifest
+│   ├── presets/                   # crisp / warm / expert / story voice deltas
+│   ├── scripts/                   # Scanners, voice tools, preservation, suggest, harvest
+│   └── evals/fixtures/            # Runtime data: silhouette reference, voice impostor pool
+├── references -> skills/unslop/references
+├── presets -> skills/unslop/presets
+├── scripts -> skills/unslop/scripts
 ├── evals/
 │   ├── adversarial-evals.json     # Core plumbing, routing, and engineering rows
 │   ├── fixtures/contracts/        # Compact scanner, preservation, and maintenance examples

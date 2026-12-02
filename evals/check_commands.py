@@ -25,7 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _check_support import ROOT  # noqa: E402
 
-SKILL = ROOT / "SKILL.md"
+SKILL = ROOT / "skills" / "unslop" / "SKILL.md"
 COMMANDS_DIR = ROOT / "references" / "commands"
 
 # The pinned four-verb surface. A change here is a deliberate product decision,
@@ -102,7 +102,7 @@ def main() -> int:
     # demoted flows, and every target must be a real command file (optionally
     # with a #section anchor).
     REQUIRED_SYNONYMS = {"audit", "harvest", "calibrate", "refine", "voice check"}
-    skill_text = (ROOT / "SKILL.md").read_text()
+    skill_text = SKILL.read_text()
     import re as _re
     syn_rows = _re.findall(r"^\| *([^|]+?) *\| *\[?references/commands/([a-z]+)\.md(#[a-z-]+)?",
                            skill_text[skill_text.find("Routing by phrase"):], _re.M) \

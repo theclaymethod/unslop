@@ -12,7 +12,17 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+SKILL_ROOT = Path(__file__).resolve().parent.parent
+# In the source repository the skill sits in skills/unslop/ and evals/ stays at
+# the repository root. An installed copy has no evals/check.py; use its own root.
+ROOT = next(
+    (
+        candidate
+        for candidate in list(SKILL_ROOT.parents)[:2]
+        if (candidate / "evals" / "check.py").is_file()
+    ),
+    SKILL_ROOT,
+)
 CONTRIB_ROOT = ROOT / ".unslop" / "contrib"
 TODO_MARKER = "TODO:"
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")

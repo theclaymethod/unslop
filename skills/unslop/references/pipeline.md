@@ -22,7 +22,7 @@ The cross-provider tables below are ancillary engineering history. They do not
 answer the core release question and do not substitute for Luna-vs-Luna evidence.
 
 For current cross-family development, use the paired runner in
-[the core benchmark protocol](../evals/CORE-BENCHMARK.md#cross-family-development).
+[the core benchmark protocol](../../../evals/CORE-BENCHMARK.md#cross-family-development).
 It supports Codex, Claude, Gemini, and open models through Cloudflare AI Gateway.
 Keep the writing contract identical across providers. Select an executor from
 measured repair, preservation, and clean-text results, then compare cost among

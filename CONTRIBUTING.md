@@ -16,13 +16,13 @@ Pattern" for the exact recipe the suite enforces.
 
 If you're working with an agent that has this skill loaded, say "contribute a
 pattern" or "add this tell" and let it run the flow. The routed steps live in
-[`references/commands/contribute.md`](references/commands/contribute.md).
+[`references/commands/contribute.md`](skills/unslop/references/commands/contribute.md).
 
 ## The manual path
 
 Running the pipeline yourself, or want the full detail behind each step
 (precheck exit codes, the redaction discipline, the row-diff verification, the
-non-maintainer fork path)? Read [`references/contribute.md`](references/contribute.md).
+non-maintainer fork path)? Read [`references/contribute.md`](skills/unslop/references/contribute.md).
 
 ## Ground rules
 
