@@ -22,7 +22,7 @@ Thumbs.db
 test_*.txt
 
 # Wiki sync state
-scripts/.wiki_sync_state.json
+skills/unslop/scripts/.wiki_sync_state.json
 
 # Taught voices: profiles, cards, and provenance are user data, not repo content
 .unslop/

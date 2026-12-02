@@ -8,10 +8,10 @@
     "version": "0.6.0 (git 7760b945)"
   },
   "skill_paths": [
-    "SKILL.md",
-    "presets",
-    "references",
-    "scripts"
+    "skills/unslop/SKILL.md",
+    "skills/unslop/presets",
+    "skills/unslop/references",
+    "skills/unslop/scripts"
   ],
   "variants": [
     "with_skill",

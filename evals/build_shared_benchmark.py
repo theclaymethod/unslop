@@ -327,7 +327,12 @@ def build_manifest(source: dict) -> dict:
         },
         # skill_paths are resolved by the harness relative to the git repo root
         # (not the manifest dir, which is what `script` assertion cwd uses).
-        "skill_paths": ["SKILL.md", "presets", "references", "scripts"],
+        "skill_paths": [
+            "skills/unslop/SKILL.md",
+            "skills/unslop/presets",
+            "skills/unslop/references",
+            "skills/unslop/scripts",
+        ],
         "variants": ["with_skill", "without_skill"],
         "split_policy": {
             "tune": "Iterate the skill against these cases.",

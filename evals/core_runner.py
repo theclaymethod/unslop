@@ -510,6 +510,16 @@ def _relative_repo_path(path: Path) -> str:
         return str(path.resolve())
 
 
+def _behavior_source_path(source_name: str) -> Path:
+    """Locate a behavior source; SKILL.md lives in the skill directory.
+
+    The fingerprint key stays ``SKILL.md`` so recorded evidence keeps binding.
+    """
+    if source_name == "SKILL.md":
+        return _REPO_ROOT / "skills" / "unslop" / "SKILL.md"
+    return _REPO_ROOT / source_name
+
+
 def _shipping_contract() -> Dict[str, Any]:
     """Resolve the single compact contract shipped to the with-skill arm."""
     name = "references/core-contract.md"
@@ -522,7 +532,9 @@ def _shipping_contract() -> Dict[str, Any]:
         "presets/crisp-human.md",
     )
     behavior_sources = {
-        source_name: _sha256(_read_text(_REPO_ROOT / source_name, source_name))
+        source_name: _sha256(
+            _read_text(_behavior_source_path(source_name), source_name)
+        )
         for source_name in behavior_source_names
     }
     binding = resolved_contract + json.dumps(
