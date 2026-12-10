@@ -31,7 +31,14 @@ For audits and rewrites, [the core contract](references/core-contract.md) govern
 
 ## Output Format
 
-Before writing, read the selected voice preset in `presets/`. The default is `crisp`; `--preset` also accepts `warm`, `expert`, and `story`.
+Before writing, read the selected voice preset. The default is `crisp`:
+
+| `--preset` | File |
+|------------|------|
+| `crisp` | [presets/crisp-human.md](presets/crisp-human.md) |
+| `warm` | [presets/warm-human.md](presets/warm-human.md) |
+| `expert` | [presets/expert-human.md](presets/expert-human.md) |
+| `story` | [presets/story-lean.md](presets/story-lean.md) |
 
 Return the cleaned text for a rewrite. For a report, give **Issues Found** (span, category, severity, contextual reason) and **Assessment** (confirmed defects and judgment calls). Preserve the original text in report mode.
 
